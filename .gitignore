@@ -1,0 +1,25 @@
+# Build results
+bin/
+obj/
+out/
+publish/
+
+# User-specific and IDE files
+.vs/
+.idea/
+.vscode/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.DotSettings.user
+
+# Test results
+TestResults/
+coverage*/
+*.trx
+*.coverage
+
+# OS generated files
+.DS_Store
+Thumbs.db

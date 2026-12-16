@@ -1,0 +1,124 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Calculator.Views.MainWindow"
+        Title="Calculator"
+        Width="344"
+        Height="500"
+        MinWidth="300"
+        MinHeight="440"
+        Background="#1F1F1F"
+        WindowStartupLocation="CenterScreen">
+
+    <Window.Styles>
+        <Style Selector="Button.calc-btn">
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="VerticalAlignment" Value="Stretch" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="Margin" Value="2" />
+            <Setter Property="CornerRadius" Value="4" />
+            <Setter Property="Foreground" Value="#FFFFFF" />
+            <Setter Property="FontSize" Value="18" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Focusable" Value="False" />
+        </Style>
+
+        <Style Selector="Button.fn-btn">
+            <Setter Property="Background" Value="#141414" />
+            <Setter Property="FontWeight" Value="Normal" />
+        </Style>
+        <Style Selector="Button.fn-btn:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="#252525" />
+        </Style>
+        <Style Selector="Button.fn-btn:pressed /template/ ContentPresenter">
+            <Setter Property="Background" Value="#2E2E2E" />
+        </Style>
+
+        <Style Selector="Button.num-btn">
+            <Setter Property="Background" Value="#262626" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="FontSize" Value="20" />
+        </Style>
+        <Style Selector="Button.num-btn:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="#323232" />
+        </Style>
+        <Style Selector="Button.num-btn:pressed /template/ ContentPresenter">
+            <Setter Property="Background" Value="#3C3C3C" />
+        </Style>
+
+        <Style Selector="Button.eq-btn">
+            <Setter Property="Background" Value="#0067C0" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="FontSize" Value="22" />
+        </Style>
+        <Style Selector="Button.eq-btn:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="#1975C5" />
+        </Style>
+        <Style Selector="Button.eq-btn:pressed /template/ ContentPresenter">
+            <Setter Property="Background" Value="#3183CA" />
+        </Style>
+    </Window.Styles>
+
+    <Grid RowDefinitions="Auto,*" Margin="6">
+        <!-- Display Area -->
+        <StackPanel Grid.Row="0" Margin="8,16,8,12" Spacing="4">
+            <TextBlock x:Name="ExpressionTextBlock"
+                       Text=""
+                       Foreground="#A6A6A6"
+                       FontSize="15"
+                       TextAlignment="Right"
+                       TextTrimming="CharacterEllipsis"
+                       MinHeight="22" />
+            <TextBlock x:Name="DisplayTextBlock"
+                       Text="0"
+                       Foreground="#FFFFFF"
+                       FontSize="40"
+                       FontWeight="Bold"
+                       TextAlignment="Right"
+                       TextTrimming="CharacterEllipsis"
+                       MinHeight="52" />
+        </StackPanel>
+
+        <!-- Keypad Grid -->
+        <Grid Grid.Row="1"
+              ColumnDefinitions="*,*,*,*"
+              RowDefinitions="*,*,*,*,*,*">
+
+            <!-- Row 0 -->
+            <Button Grid.Row="0" Grid.Column="0" Classes="calc-btn fn-btn" Content="%" Click="OnPercentClick" />
+            <Button Grid.Row="0" Grid.Column="1" Classes="calc-btn fn-btn" Content="CE" Click="OnClearEntryClick" />
+            <Button Grid.Row="0" Grid.Column="2" Classes="calc-btn fn-btn" Content="C" Click="OnClearAllClick" />
+            <Button Grid.Row="0" Grid.Column="3" Classes="calc-btn fn-btn" Content="⌫" Click="OnBackspaceClick" />
+
+            <!-- Row 1 -->
+            <Button Grid.Row="1" Grid.Column="0" Classes="calc-btn fn-btn" Content="1/x" Click="OnReciprocalClick" />
+            <Button Grid.Row="1" Grid.Column="1" Classes="calc-btn fn-btn" Content="x²" Click="OnSquareClick" />
+            <Button Grid.Row="1" Grid.Column="2" Classes="calc-btn fn-btn" Content="√x" Click="OnSquareRootClick" />
+            <Button Grid.Row="1" Grid.Column="3" Classes="calc-btn fn-btn" Content="÷" Click="OnOperationClick" Tag="Divide" />
+
+            <!-- Row 2 -->
+            <Button Grid.Row="2" Grid.Column="0" Classes="calc-btn num-btn" Content="7" Click="OnDigitClick" Tag="7" />
+            <Button Grid.Row="2" Grid.Column="1" Classes="calc-btn num-btn" Content="8" Click="OnDigitClick" Tag="8" />
+            <Button Grid.Row="2" Grid.Column="2" Classes="calc-btn num-btn" Content="9" Click="OnDigitClick" Tag="9" />
+            <Button Grid.Row="2" Grid.Column="3" Classes="calc-btn fn-btn" Content="×" Click="OnOperationClick" Tag="Multiply" />
+
+            <!-- Row 3 -->
+            <Button Grid.Row="3" Grid.Column="0" Classes="calc-btn num-btn" Content="4" Click="OnDigitClick" Tag="4" />
+            <Button Grid.Row="3" Grid.Column="1" Classes="calc-btn num-btn" Content="5" Click="OnDigitClick" Tag="5" />
+            <Button Grid.Row="3" Grid.Column="2" Classes="calc-btn num-btn" Content="6" Click="OnDigitClick" Tag="6" />
+            <Button Grid.Row="3" Grid.Column="3" Classes="calc-btn fn-btn" Content="−" Click="OnOperationClick" Tag="Subtract" />
+
+            <!-- Row 4 -->
+            <Button Grid.Row="4" Grid.Column="0" Classes="calc-btn num-btn" Content="1" Click="OnDigitClick" Tag="1" />
+            <Button Grid.Row="4" Grid.Column="1" Classes="calc-btn num-btn" Content="2" Click="OnDigitClick" Tag="2" />
+            <Button Grid.Row="4" Grid.Column="2" Classes="calc-btn num-btn" Content="3" Click="OnDigitClick" Tag="3" />
+            <Button Grid.Row="4" Grid.Column="3" Classes="calc-btn fn-btn" Content="+" Click="OnOperationClick" Tag="Add" />
+
+            <!-- Row 5 -->
+            <Button Grid.Row="5" Grid.Column="0" Classes="calc-btn num-btn" Content="±" Click="OnToggleSignClick" />
+            <Button Grid.Row="5" Grid.Column="1" Classes="calc-btn num-btn" Content="0" Click="OnDigitClick" Tag="0" />
+            <Button Grid.Row="5" Grid.Column="2" Classes="calc-btn num-btn" Content="." Click="OnDecimalClick" />
+            <Button Grid.Row="5" Grid.Column="3" Classes="calc-btn eq-btn" Content="=" Click="OnEqualsClick" />
+        </Grid>
+    </Grid>
+</Window>
